@@ -1,0 +1,37 @@
+S-01 include/xrpl/protocol/HashPrefix.h:60-69 keyword='innerNode' excerpt_sha256=58c3e76bcc1d88ede33af68d103a9445935262e28ffcb1c40088e43b2181092b
+S-02 include/xrpl/protocol/HashPrefix.h:30-36 keyword='make_hash_prefix' excerpt_sha256=a346c26a0b3e3dee79988b932a92da3109ec6106bcafc7ede5015bea7aa9ca64
+S-03 src/xrpld/shamap/detail/SHAMapInnerNode.cpp:201-215 keyword='updateHash' excerpt_sha256=3655a391840f248ab2e93f1f764e281a4d0a150910ef1cdbc10a2290c832055c
+S-04 src/xrpld/shamap/detail/SHAMap.cpp:890-901 keyword='getHash' excerpt_sha256=16290061600c2ace3996d6e34f5b25ca8653ad39f6df65614b57d9fc550dd33f
+S-05 src/xrpld/shamap/detail/SHAMap.cpp:947-980 keyword='fetchRoot' excerpt_sha256=2322f5ed1c9cca3a2a500ff904c504e72115bb77022ef9980d8c80de9718e488
+S-06 src/xrpld/shamap/detail/SHAMapSync.cpp:862-905 keyword='verifyProofPath' excerpt_sha256=251fc04d045105458d5b2c7c07fa0b1e0204143fe53dd85020dc2c373f80985d
+S-07 src/xrpld/shamap/SHAMap.h:630-635 keyword='isValid' excerpt_sha256=d146ab782107e480776d59bc23b3ba5781bf6c2985b3c76e86689359fb48b142
+S-08 src/xrpld/shamap/detail/SHAMap.cpp:1034-1047 keyword='flushDirty' excerpt_sha256=5fa35a43a3d24a0d40be133e86ac097ffa767bf9b1b84e7c5648932c03f9c3e5
+S-09 src/xrpld/shamap/detail/SHAMapTreeNode.cpp:146-165 keyword='makeFromPrefix' excerpt_sha256=68ee181365ca551fc22bae5677b181246f787f29656912b5a0e12b9a90e0376c
+S-10 include/xrpl/beast/utility/instrumentation.h:34-42 keyword='XRPL_ASSERT' excerpt_sha256=4efc3933330ca699e11f00dc81fe2d1858e227c3c35f2460a83a38ed3cea43ef
+L-01 include/xrpl/protocol/LedgerHeader.h:41-72 keyword='accountHash' excerpt_sha256=34c23dcb205ebf56d2f21221a3979584e4be6751982e73504ab4e91878f70deb
+L-02 src/libxrpl/protocol/LedgerHeader.cpp:27-42 keyword='addRaw' excerpt_sha256=d08974b728f78c0869afcc4e67f7701e20f9e6cc8cde91ff82e07fc674a0a06c
+L-03 src/xrpld/app/ledger/Ledger.cpp:53-70 keyword='calculateLedgerHash' excerpt_sha256=f5c7efe9a9ff7b91878c7f70be8761f4911d14ca765dd8c6e522c970feccf1b7
+L-04 src/xrpld/app/ledger/Ledger.cpp:356-375 keyword='setImmutable' excerpt_sha256=53ed7b9743cbccc4aed2150c20fc487997bf256edcbf0a9555520fa0da7fe678
+L-05 src/xrpld/app/ledger/detail/BuildLedger.cpp:68-90 keyword='flushDirty' excerpt_sha256=fecf3d51119285a8ee665c3b6e43984d43c1c91c393477790520e0779300394d
+L-06 src/xrpld/app/ledger/Ledger.cpp:251-285 keyword='fetchRoot' excerpt_sha256=0761f07dd561d284f8eaa91522a84581963ed3e14b62c295c91188546c19b963
+L-07 src/xrpld/app/ledger/detail/InboundLedger.cpp:822-850 keyword='hash mismatch' excerpt_sha256=8b45c433d279d7d3b84ff85b2741c9a57670a97ee2fe4fd6e0883dc0ad21d3f3
+L-08 src/xrpld/app/ledger/detail/LedgerReplayMsgHandler.cpp:140-160 keyword='calculateLedgerHash' excerpt_sha256=cab0149d7b45833c441f78c99af06b93b793b23f932c5fe033a00d6e7f33465e
+A-01 include/xrpl/protocol/SystemParameters.h:76-89 keyword='postFixAmendmentMajorityCalcThreshold' excerpt_sha256=3bd47910a81b9b45eee888942c31b19d5941bee0cbc82c272bfaca4425823f5b
+A-02 src/xrpld/app/misc/detail/AmendmentTable.cpp:325-342 keyword='computeThreshold' excerpt_sha256=564cd3e67fd83bccd7b69cde54bab82c514d5477a2ac607ad45070d14614ec47
+A-03 src/xrpld/app/misc/detail/AmendmentTable.cpp:359-377 keyword='passes' excerpt_sha256=eeeda17aad174f041617c2a75f43bc1cdb4dea95104464de6b00251e0c622441
+A-04 src/xrpld/app/misc/detail/AmendmentTable.cpp:847-875 keyword='doVoting' excerpt_sha256=bffe0bc4fe61586d705d86c1400bfdcfdc2d14fdaa2e97d117de8e3316d2922b
+A-05 src/xrpld/app/misc/detail/AmendmentTable.cpp:900-940 keyword='majority held' excerpt_sha256=3e9dc93f6cfb5d50ae3a5f3fd51166a63b973f17fc3e76f4f1078319a067be17
+A-06 src/xrpld/app/misc/detail/AmendmentTable.cpp:955-992 keyword='firstUnsupportedExpected_' excerpt_sha256=b3fcc186025de9d8102442c4c9a52cc26b0a88aa80105083a854194851202f7c
+A-07 src/xrpld/app/misc/AmendmentTable.h:38-82 keyword='hasUnsupportedEnabled' excerpt_sha256=818a75c50172e549c03110e4467436b90721c14a44f362081666a373ff054aa7
+A-08 src/xrpld/app/misc/README.md:63-96 keyword='80%' excerpt_sha256=25db5acc8f6c8c8a8d0174087b42db270987ce631cfe1be2663655c0ea3b05a3
+V-01 src/xrpld/app/misc/detail/ValidatorList.cpp:1843-1940 keyword='calculateQuorum' excerpt_sha256=26b4e349efc2e23368ef2c223753f162068b93669dde7ff8d85eb3b6a0540fd7
+V-02 src/xrpld/app/misc/detail/ValidatorList.cpp:1374-1420 keyword='verify' excerpt_sha256=630d7c1d684c4ce31168a0d9829f804b4d1d01b4f0d2ae87ac049f8491dd04a1
+V-03 src/xrpld/app/misc/detail/ValidatorList.cpp:2085-2130 keyword='quorum_ = calculateQuorum' excerpt_sha256=8bc17956f3452d62d533849c04661a9bc8b809db06a7edfcd2f9c42f96b5cd28
+V-04 src/xrpld/consensus/Validations.h:620-640 keyword='add(' excerpt_sha256=a54f71f12fd4859753862ac221a29a1adc03110302c8f517c4e2dba1d9465211
+V-05 src/xrpld/consensus/Validations.h:839-870 keyword='getPreferred' excerpt_sha256=0d928ff73b5090d4434cf45586b15cb06cc725ee91b8f5f06c902b6a4820a93d
+V-06 src/xrpld/consensus/Validations.h:787-835 keyword='setUntrusted' excerpt_sha256=859c566e7a66eb4e4bacb6491eab7e8070355e77ac86e6145ba8307f10805884
+V-07 src/xrpld/app/misc/NegativeUNLVote.cpp:33-110 keyword='doVoting' excerpt_sha256=fbebe339e344be4c3b783d1a2d4ca48e7216d9eb0fcd825fd02e0d29b86683c2
+V-08 src/xrpld/app/misc/ValidatorVoteTracker.cpp:21-42 keyword='recordVote' excerpt_sha256=335b30c37dd3ab5d8b295e2d7a2f2bf5b359e57eafbe79ac3c12d0c2a3403c17
+V-09 src/xrpld/app/misc/ValidatorVoteTracker.cpp:60-90 keyword='uniqueValidators' excerpt_sha256=e97207c54199c5ff5c3a31cf9a88b5bdb071c8a1bfbdc272854d96fb32adbdd0
+V-10 src/xrpld/app/misc/ValidatorExclusionManager.cpp:41-70 keyword='getExclusionChange' excerpt_sha256=faf5729441d8e14f581e6b4678c9e305bf09ac67338415ab421883169abba9c2
+wrote data/inventory.json (36 entries)

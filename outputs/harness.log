@@ -1,0 +1,86 @@
+ledger-integrity harness (deterministic model, stdlib only)
+account_root_sha256_of_root_bytes=b1053ee4cb22d26377a63af9ca5260b94f8046739580d85172bb6e68702ef40f
+account_root=879dec1d9298486371b981d2fcf94c49e4c95ccb47fb72f01b8b1e78a27de0e0
+tx_root=ff6037fea8a0445578f1d0cc2885402dc1a363fb2e0d06e0193224ab5354f3bb
+ledger_hash=3e146176dba83b391684e453e346d16397411c4250af740883cb4a7f52c3b560
+leaves_state=64 leaves_tx=16
+
+amendment thresholds: n pre_fix(204/256,>=) post_fix(67/100,>) min_passing_pre min_passing_post
+  n=1    pre_threshold=1    post_threshold=1    min_passing_pre=1    min_passing_post=1
+  n=2    pre_threshold=1    post_threshold=1    min_passing_pre=1    min_passing_post=2
+  n=3    pre_threshold=2    post_threshold=2    min_passing_pre=2    min_passing_post=3
+  n=4    pre_threshold=3    post_threshold=2    min_passing_pre=3    min_passing_post=3
+  n=5    pre_threshold=3    post_threshold=3    min_passing_pre=3    min_passing_post=4
+  n=10   pre_threshold=7    post_threshold=6    min_passing_pre=7    min_passing_post=7
+  n=20   pre_threshold=15   post_threshold=13   min_passing_pre=15   min_passing_post=14
+  n=35   pre_threshold=27   post_threshold=23   min_passing_pre=27   min_passing_post=24
+  n=50   pre_threshold=39   post_threshold=33   min_passing_pre=39   min_passing_post=34
+  n=100  pre_threshold=79   post_threshold=67   min_passing_pre=79   min_passing_post=68
+
+validation quorum: unl effective quorum
+  unl=1    effective=1    quorum=1
+  unl=3    effective=3    quorum=3
+  unl=5    effective=5    quorum=4
+  unl=10   effective=10   quorum=7
+  unl=20   effective=20   quorum=14
+  unl=35   effective=35   quorum=24
+  unl=35   effective=20   quorum=21
+  unl=100  effective=100  quorum=67
+  unl=100  effective=50   quorum=60
+
+T-01 tree       honest proof verifies                                      expected=True observed=True PASS  path_len=64
+T-02 tree       tampered leaf value rejected                               expected=False observed=False PASS
+T-03 tree       tampered inner child hash rejected                         expected=False observed=False PASS
+T-04 tree       tampered sibling hash rejected                             expected=False observed=False PASS
+T-05 tree       truncated proof rejected                                   expected=False observed=False PASS
+T-06 tree       empty proof rejected (verifyProofPath bound)               expected=False observed=False PASS
+T-07 tree       oversized proof >65 rejected (verifyProofPath bound)       expected=False observed=False PASS
+T-08 tree       proof under wrong root rejected                            expected=False observed=False PASS
+T-09 tree       single-leaf mutation changes root                          expected=True observed=True PASS  mutated_root=d4b86ebf16f38f2be67bf723d4324df6cab17534cb30eb426c0ad81de7bd785d
+T-10 tree       leaf deletion changes root                                 expected=True observed=True PASS  deleted_root=bc9c3cadbce5813a31267eda409660c35b22e321033b61d70923bf08566913c0
+T-11 tree       insertion order does not change root                       expected=True observed=True PASS
+T-12 tree       empty tree root is zero                                    expected=True observed=True PASS
+T-13 tree       duplicate identical put is idempotent                      expected=True observed=True PASS  items=1
+T-14 tree       all 64 leaf proofs verify                                  expected=True observed=True PASS
+C-01 commitment header hash recomputes                                     expected=True observed=True PASS
+C-02 commitment tx/account roots swapped changes header hash               expected=True observed=True PASS
+C-03 commitment account root inconsistent with tree detected               expected=True observed=True PASS
+C-04 commitment parent hash substitution changes header hash               expected=True observed=True PASS
+C-05 commitment drops change changes header hash                           expected=True observed=True PASS
+C-06 commitment close flags change changes header hash                     expected=True observed=True PASS
+C-07 commitment seq change changes header hash                             expected=True observed=True PASS
+C-08 commitment zero account root with non-empty tree flagged              expected=True observed=True PASS
+R-01 replay     first acceptance                                           expected='accepted' observed='accepted' PASS
+R-02 replay     exact replay is duplicate, not re-accepted                 expected='duplicate' observed='duplicate' PASS
+R-03 replay     same seq different hash is fork                            expected='fork' observed='fork' PASS
+R-04 replay     next seq with correct parent accepted                      expected='accepted' observed='accepted' PASS
+R-05 replay     old seq after newer rejected as stale/duplicate            expected='duplicate' observed='duplicate' PASS
+R-06 replay     sequence gap flagged                                       expected='gap' observed='gap' PASS
+R-07 replay     parent mismatch flagged                                    expected='parent-mismatch' observed='parent-mismatch' PASS
+G-01 governance pre-fix threshold n=35 is 27 (204/256 floor)               expected=27 observed=27 PASS
+G-02 governance post-fix threshold n=35 is 23 (67/100 floor)               expected=23 observed=23 PASS
+G-03 governance post-fix passes needs strict > threshold                   expected=False observed=False PASS
+G-04 governance post-fix 24/35 passes                                      expected=True observed=True PASS
+G-05 governance pre-fix 27/35 passes with >=                               expected=True observed=True PASS
+G-06 governance single validator exception: 1/1 passes post-fix            expected=True observed=True PASS
+G-07 governance zero trusted validations: threshold floored at 1           expected=1 observed=1 PASS
+G-08 governance votes exceeding trusted count is malformed                 expected=True observed=True PASS
+G-09 governance negative vote count is malformed                           expected=True observed=True PASS
+G-10 governance duplicate validator votes counted once                     expected=2 observed=2 PASS
+G-11 governance majority held < 2 weeks does not enable                    expected=False observed=False PASS
+G-12 governance majority held >= 2 weeks enables                           expected=True observed=True PASS  majority_time_seconds=1209600
+G-13 governance quorum n=35 effective=35 is 24 (ceil .67n)                 expected=24 observed=24 PASS
+G-14 governance quorum floor 60% of UNL binds when effective drops         expected=21 observed=21 PASS
+G-15 governance quorum n=3 is 3 (ceil 2.01)                                expected=3 observed=3 PASS
+G-16 governance quorum n=1 is 1                                            expected=1 observed=1 PASS
+G-17 governance valid list signature verifies                              expected=True observed=True PASS
+G-18 governance tampered list blob fails signature                         expected=False observed=False PASS
+G-19 governance list sequence rollback is malformed                        expected=True observed=True PASS
+G-20 governance expired list (now >= expiration) rejected                  expected=True observed=True PASS
+G-21 governance negative-UNL disable+reenable same validator in one round malformed expected=True observed=True PASS
+G-22 governance exclusion add+remove same account in one change malformed  expected=True observed=True PASS
+G-23 governance unsupported amendment at majority flagged                  expected=True observed=True PASS  firstUnsupportedExpected = majority_time + majorityTime
+G-24 governance minimum-quorum override of 1 is unsafe-flagged             expected=True observed=True PASS
+
+cases=53 passed=53 failed=0
+summary_json_sha256=884d2e481cec31f9b0e3019491e5f22eb87c335cbbc2011cab97f7c5cc036e48

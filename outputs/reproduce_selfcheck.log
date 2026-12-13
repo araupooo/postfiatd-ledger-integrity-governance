@@ -1,0 +1,36 @@
+reproduce selfcheck
+.github/workflows/ci.yml: OK
+.gitignore: OK
+README.md: OK
+data/claims.json: OK
+data/findings.json: OK
+data/inventory.json: OK
+docs/CLAIMS.md: OK
+docs/FINDINGS.md: OK
+docs/INVENTORY.md: OK
+docs/REMEDIATION.md: OK
+docs/REPRODUCTION.md: OK
+docs/SOURCES.md: OK
+outputs/environment.txt: OK
+outputs/fresh_clone_transcript.log: OK
+outputs/harness.json: OK
+outputs/harness.log: OK
+outputs/inventory_check.log: OK
+outputs/negative_search.log: OK
+reproduce.sh: OK
+scripts/build_inventory.py: OK
+scripts/check_pack.py: OK
+scripts/integrity_harness.py: OK
+verify_digests.sh: OK
+primary_digest_sha256_of_SHA256SUMS=719f04f3eb08b6788a44df949646c10b33de2f42316c0e278b1d1dea9a11d212
+harness runs byte-identical and match vendored outputs
+harness_log_sha256=06784ce4e2f770e835902634d889c7ed5ec612bdc151b370d9291f1739b7d188
+harness_json_sha256=8d2161c1e6a9c6edf465fc9239002c4152c062468ddee0a6f430cda178d1ebab
+inventory entries=36 areas=amendment,ledger,shamap,validator
+harness cases=53 passed=53 failed=0
+account_root=879dec1d9298486371b981d2fcf94c49e4c95ccb47fb72f01b8b1e78a27de0e0
+ledger_hash=3e146176dba83b391684e453e346d16397411c4250af740883cb4a7f52c3b560
+findings=8 severities={"HIGH": 1, "INFO": 2, "LOW": 2, "MEDIUM": 3}
+claims=13 labels={"MEASURED": 6, "SIMULATED": 1, "UNSUPPORTED": 6}
+CHECK OK
+REPRODUCE OK

@@ -1,0 +1,5 @@
+python=Python 3.12.3
+platform=Linux 7.0.0-56-generic x86_64
+pin=0085a1ff885d6a446369cf73a4430f75af22be55
+harness_dependencies=python-standard-library-only
+network_required_for_reproduce=no

@@ -1,0 +1,26 @@
+negative searches at pin 0085a1ff885d6a446369cf73a4430f75af22be55
+command: grep -rn <pattern> src/xrpld/shamap src/xrpld/app/ledger src/xrpld/app/misc src/xrpld/consensus include/xrpl/protocol
+pattern=rehash hits=4
+pattern=verifyRoot hits=0
+pattern=checkRootHash hits=0
+pattern=80% hits=6
+pattern=0.8 hits=40
+pattern=minimumQuorum hits=8
+pattern=SIZE_MAX\|numeric_limits<std::size_t>::max hits=1
+pattern=firstUnsupportedExpected hits=12
+--- 80% hits (context for stale-comment finding)
+src/xrpld/app/misc/README.md:70:Amendment must receive at least an 80% approval rate from validating nodes for
+src/xrpld/app/misc/README.md:85:- If the Amendment holds an 80% majority for a two week period, nodes will begin
+src/xrpld/app/misc/README.md:94:support in their validations. If 80% support is achieved, they will introduce
+src/xrpld/app/misc/detail/AmendmentTable.cpp:368:        // percentage slightly less than 80% because we compared for "greater
+src/xrpld/app/misc/detail/ValidatorList.cpp:1899:    // overlap. Note: Original XRPL uses 80%, but this fork uses 67% for
+src/xrpld/app/misc/detail/ValidatorList.cpp:1900:    // devnet/testnet. For mainnet, this should be reverted to 80%.
+--- minimumQuorum hits
+src/xrpld/app/misc/ValidatorList.h:234:    std::optional<std::size_t> minimumQuorum_;
+src/xrpld/app/misc/ValidatorList.h:283:        std::optional<std::size_t> minimumQuorum = std::nullopt);
+src/xrpld/app/misc/detail/ValidatorList.cpp:126:    std::optional<std::size_t> minimumQuorum)
+src/xrpld/app/misc/detail/ValidatorList.cpp:132:    , quorum_(minimumQuorum.value_or(1))  // Genesis ledger quorum
+src/xrpld/app/misc/detail/ValidatorList.cpp:133:    , minimumQuorum_(minimumQuorum)
+src/xrpld/app/misc/detail/ValidatorList.cpp:1851:    if (minimumQuorum_ > 0)
+src/xrpld/app/misc/detail/ValidatorList.cpp:1854:                        << *minimumQuorum_
+src/xrpld/app/misc/detail/ValidatorList.cpp:1856:        return *minimumQuorum_;

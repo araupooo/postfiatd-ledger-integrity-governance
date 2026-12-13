@@ -1,0 +1,486 @@
+{
+  "account_root": "879dec1d9298486371b981d2fcf94c49e4c95ccb47fb72f01b8b1e78a27de0e0",
+  "cases": [
+    {
+      "area": "tree",
+      "detail": "path_len=64",
+      "expected": true,
+      "id": "T-01",
+      "name": "honest proof verifies",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "",
+      "expected": false,
+      "id": "T-02",
+      "name": "tampered leaf value rejected",
+      "observed": false,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "",
+      "expected": false,
+      "id": "T-03",
+      "name": "tampered inner child hash rejected",
+      "observed": false,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "",
+      "expected": false,
+      "id": "T-04",
+      "name": "tampered sibling hash rejected",
+      "observed": false,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "",
+      "expected": false,
+      "id": "T-05",
+      "name": "truncated proof rejected",
+      "observed": false,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "",
+      "expected": false,
+      "id": "T-06",
+      "name": "empty proof rejected (verifyProofPath bound)",
+      "observed": false,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "",
+      "expected": false,
+      "id": "T-07",
+      "name": "oversized proof >65 rejected (verifyProofPath bound)",
+      "observed": false,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "",
+      "expected": false,
+      "id": "T-08",
+      "name": "proof under wrong root rejected",
+      "observed": false,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "mutated_root=d4b86ebf16f38f2be67bf723d4324df6cab17534cb30eb426c0ad81de7bd785d",
+      "expected": true,
+      "id": "T-09",
+      "name": "single-leaf mutation changes root",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "deleted_root=bc9c3cadbce5813a31267eda409660c35b22e321033b61d70923bf08566913c0",
+      "expected": true,
+      "id": "T-10",
+      "name": "leaf deletion changes root",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "",
+      "expected": true,
+      "id": "T-11",
+      "name": "insertion order does not change root",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "",
+      "expected": true,
+      "id": "T-12",
+      "name": "empty tree root is zero",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "items=1",
+      "expected": true,
+      "id": "T-13",
+      "name": "duplicate identical put is idempotent",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "tree",
+      "detail": "",
+      "expected": true,
+      "id": "T-14",
+      "name": "all 64 leaf proofs verify",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "commitment",
+      "detail": "",
+      "expected": true,
+      "id": "C-01",
+      "name": "header hash recomputes",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "commitment",
+      "detail": "",
+      "expected": true,
+      "id": "C-02",
+      "name": "tx/account roots swapped changes header hash",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "commitment",
+      "detail": "",
+      "expected": true,
+      "id": "C-03",
+      "name": "account root inconsistent with tree detected",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "commitment",
+      "detail": "",
+      "expected": true,
+      "id": "C-04",
+      "name": "parent hash substitution changes header hash",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "commitment",
+      "detail": "",
+      "expected": true,
+      "id": "C-05",
+      "name": "drops change changes header hash",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "commitment",
+      "detail": "",
+      "expected": true,
+      "id": "C-06",
+      "name": "close flags change changes header hash",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "commitment",
+      "detail": "",
+      "expected": true,
+      "id": "C-07",
+      "name": "seq change changes header hash",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "commitment",
+      "detail": "",
+      "expected": true,
+      "id": "C-08",
+      "name": "zero account root with non-empty tree flagged",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "replay",
+      "detail": "",
+      "expected": "accepted",
+      "id": "R-01",
+      "name": "first acceptance",
+      "observed": "accepted",
+      "result": "PASS"
+    },
+    {
+      "area": "replay",
+      "detail": "",
+      "expected": "duplicate",
+      "id": "R-02",
+      "name": "exact replay is duplicate, not re-accepted",
+      "observed": "duplicate",
+      "result": "PASS"
+    },
+    {
+      "area": "replay",
+      "detail": "",
+      "expected": "fork",
+      "id": "R-03",
+      "name": "same seq different hash is fork",
+      "observed": "fork",
+      "result": "PASS"
+    },
+    {
+      "area": "replay",
+      "detail": "",
+      "expected": "accepted",
+      "id": "R-04",
+      "name": "next seq with correct parent accepted",
+      "observed": "accepted",
+      "result": "PASS"
+    },
+    {
+      "area": "replay",
+      "detail": "",
+      "expected": "duplicate",
+      "id": "R-05",
+      "name": "old seq after newer rejected as stale/duplicate",
+      "observed": "duplicate",
+      "result": "PASS"
+    },
+    {
+      "area": "replay",
+      "detail": "",
+      "expected": "gap",
+      "id": "R-06",
+      "name": "sequence gap flagged",
+      "observed": "gap",
+      "result": "PASS"
+    },
+    {
+      "area": "replay",
+      "detail": "",
+      "expected": "parent-mismatch",
+      "id": "R-07",
+      "name": "parent mismatch flagged",
+      "observed": "parent-mismatch",
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": 27,
+      "id": "G-01",
+      "name": "pre-fix threshold n=35 is 27 (204/256 floor)",
+      "observed": 27,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": 23,
+      "id": "G-02",
+      "name": "post-fix threshold n=35 is 23 (67/100 floor)",
+      "observed": 23,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": false,
+      "id": "G-03",
+      "name": "post-fix passes needs strict > threshold",
+      "observed": false,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": true,
+      "id": "G-04",
+      "name": "post-fix 24/35 passes",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": true,
+      "id": "G-05",
+      "name": "pre-fix 27/35 passes with >=",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": true,
+      "id": "G-06",
+      "name": "single validator exception: 1/1 passes post-fix",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": 1,
+      "id": "G-07",
+      "name": "zero trusted validations: threshold floored at 1",
+      "observed": 1,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": true,
+      "id": "G-08",
+      "name": "votes exceeding trusted count is malformed",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": true,
+      "id": "G-09",
+      "name": "negative vote count is malformed",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": 2,
+      "id": "G-10",
+      "name": "duplicate validator votes counted once",
+      "observed": 2,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": false,
+      "id": "G-11",
+      "name": "majority held < 2 weeks does not enable",
+      "observed": false,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "majority_time_seconds=1209600",
+      "expected": true,
+      "id": "G-12",
+      "name": "majority held >= 2 weeks enables",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": 24,
+      "id": "G-13",
+      "name": "quorum n=35 effective=35 is 24 (ceil .67n)",
+      "observed": 24,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": 21,
+      "id": "G-14",
+      "name": "quorum floor 60% of UNL binds when effective drops",
+      "observed": 21,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": 3,
+      "id": "G-15",
+      "name": "quorum n=3 is 3 (ceil 2.01)",
+      "observed": 3,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": 1,
+      "id": "G-16",
+      "name": "quorum n=1 is 1",
+      "observed": 1,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": true,
+      "id": "G-17",
+      "name": "valid list signature verifies",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": false,
+      "id": "G-18",
+      "name": "tampered list blob fails signature",
+      "observed": false,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": true,
+      "id": "G-19",
+      "name": "list sequence rollback is malformed",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": true,
+      "id": "G-20",
+      "name": "expired list (now >= expiration) rejected",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": true,
+      "id": "G-21",
+      "name": "negative-UNL disable+reenable same validator in one round malformed",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": true,
+      "id": "G-22",
+      "name": "exclusion add+remove same account in one change malformed",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "firstUnsupportedExpected = majority_time + majorityTime",
+      "expected": true,
+      "id": "G-23",
+      "name": "unsupported amendment at majority flagged",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "area": "governance",
+      "detail": "",
+      "expected": true,
+      "id": "G-24",
+      "name": "minimum-quorum override of 1 is unsafe-flagged",
+      "observed": true,
+      "result": "PASS"
+    }
+  ],
+  "failed": 0,
+  "ledger_hash": "3e146176dba83b391684e453e346d16397411c4250af740883cb4a7f52c3b560",
+  "passed": 53,
+  "tx_root": "ff6037fea8a0445578f1d0cc2885402dc1a363fb2e0d06e0193224ab5354f3bb"
+}
