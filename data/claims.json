@@ -1,0 +1,82 @@
+{
+  "claims": [
+    {
+      "claim": "36 inventory entries match the pinned checkout byte-for-byte (excerpt SHA-256 vendored).",
+      "evidence": "outputs/inventory_check.log; data/inventory.json",
+      "id": "M-01",
+      "label": "MEASURED"
+    },
+    {
+      "claim": "Deterministic harness: 53 cases, 53 passed, 0 failed; account root, tx root and ledger hash printed in full.",
+      "evidence": "outputs/harness.log; outputs/harness.json",
+      "id": "M-02",
+      "label": "MEASURED"
+    },
+    {
+      "claim": "Amendment minima: n=35 needs 27 votes pre-fix and 24 post-fix; n=100 needs 79 pre-fix and 68 post-fix.",
+      "evidence": "outputs/harness.log threshold table",
+      "id": "M-03",
+      "label": "MEASURED"
+    },
+    {
+      "claim": "Quorum: n=35/effective 35 -> 24; n=35/effective 20 -> 21 (60% floor); n=100/effective 50 -> 60.",
+      "evidence": "outputs/harness.log quorum table",
+      "id": "M-04",
+      "label": "MEASURED"
+    },
+    {
+      "claim": "Negative searches: verifyRoot 0 hits, checkRootHash 0 hits, 80% 6 hits in the searched trees.",
+      "evidence": "outputs/negative_search.log",
+      "id": "M-05",
+      "label": "MEASURED"
+    },
+    {
+      "claim": "Fresh clone of the pinned revision verifies the vendored inventory.",
+      "evidence": "outputs/fresh_clone_transcript.log",
+      "id": "M-06",
+      "label": "MEASURED"
+    },
+    {
+      "claim": "Hash-tree tamper, proof, commitment, replay and malformed-governance behaviour as modelled in the harness.",
+      "evidence": "scripts/integrity_harness.py (model, not node execution)",
+      "id": "S-01",
+      "label": "SIMULATED"
+    },
+    {
+      "claim": "That this pin is, or is not, deployed on any value-bearing network; deployment state was not measured.",
+      "evidence": "none",
+      "id": "U-01",
+      "label": "UNSUPPORTED"
+    },
+    {
+      "claim": "Live network quorum, UNL size, amendment enablement state, or validator behaviour; no live node was queried.",
+      "evidence": "none",
+      "id": "U-02",
+      "label": "UNSUPPORTED"
+    },
+    {
+      "claim": "That the C++ node rejects every malformed governance input the model rejects; the harness is a model of the cited paths, not the compiled node.",
+      "evidence": "none",
+      "id": "U-03",
+      "label": "UNSUPPORTED"
+    },
+    {
+      "claim": "Exact quorum for very large UNL sizes: the source multiplies by float 0.67f/0.6f, the model uses float64; boundary values may differ.",
+      "evidence": "none",
+      "id": "U-04",
+      "label": "UNSUPPORTED"
+    },
+    {
+      "claim": "Performance, memory, or sync behaviour of SHAMap at production ledger sizes; not benchmarked.",
+      "evidence": "none",
+      "id": "U-05",
+      "label": "UNSUPPORTED"
+    },
+    {
+      "claim": "Absence of other integrity or governance defects outside the 36 inventoried ranges.",
+      "evidence": "none",
+      "id": "U-06",
+      "label": "UNSUPPORTED"
+    }
+  ]
+}
